@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileBana - Modern File Generator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='8' width='28' height='24' rx='4' fill='none' stroke='%237ef29d' stroke-width='3'/%3E%3Cpath d='M12 16h16M12 21h12M12 26h14' stroke='%237ef29d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="hero-section">
+            <div class="hero-inner">
+                <div class="brand-header">
+                    <div class="logo-wrapper">
+                        <svg class="logo-icon" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <rect x="6" y="8" width="28" height="24" rx="4" stroke="url(#logoGrad)" stroke-width="3"/>
+                            <path d="M12 16h16M12 21h12M12 26h14" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="logoGrad" x1="6" y1="8" x2="34" y2="32">
+                                    <stop stop-color="#7ef29d"/>
+                                    <stop offset="1" stop-color="#3aafff"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="brand-title">
+                            <h1>FileBana</h1>
+                            <span class="brand-subtitle">File Generator Studio</span>
+                        </div>
+                    </div>
+                    <div class="status-badge">
+                        <span class="badge-dot"></span>
+                        <span class="badge-text">Live</span>
+                    </div>
+                </div>
+                <p class="hero-tagline">Create, customize, and download files in any format. Built for developers, writers, and creators.</p>
+                <div class="feature-tags">
+                    <span class="tag">⚡ Instant</span>
+                    <span class="tag">📊 Live Stats</span>
+                    <span class="tag">🎯 10+ Formats</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <section class="editor-container">
+                <div class="section-card">
+                    <div class="card-title editor-header">
+                        <div class="title-group">
+                            <span class="title-icon">✍️</span>
+                            <div>
+                                <h2>Editor</h2>
+                                <p class="card-subtitle">Write or paste your content</p>
+                            </div>
+                        </div>
+                        <div class="header-metrics">
+                            <div class="header-metric">
+                                <span class="metric-emoji">🔤</span>
+                                <div class="metric-details">
+                                    <span class="metric-label">Characters</span>
+                                    <span class="metric-number" id="charCount">0</span>
+                                </div>
+                            </div>
+                            <div class="header-metric">
+                                <span class="metric-emoji">📝</span>
+                                <div class="metric-details">
+                                    <span class="metric-label">Words</span>
+                                    <span class="metric-number" id="wordCount">0</span>
+                                </div>
+                            </div>
+                            <div class="header-metric">
+                                <span class="metric-emoji">💾</span>
+                                <div class="metric-details">
+                                    <span class="metric-label">Size</span>
+                                    <span class="metric-number" id="sizeValue">0 B</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <textarea id="content" class="content-editor" placeholder="Start typing your content here...
+
+• Support for 10+ file formats
+• Auto-generated filenames
+• Real-time statistics
+• Instant downloads"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar-container">
+                <div class="section-card preview-card">
+                    <div class="card-title">
+                        <div class="title-group">
+                            <span class="title-icon">📄</span>
+                            <h3>File Preview</h3>
+                        </div>
+                    </div>
+                    <div class="preview-content">
+                        <div class="file-name-box">
+                            <span class="file-emoji">📎</span>
+                            <p class="file-name" id="previewName">temptxt12345.txt</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-card export-card">
+                    <div class="card-title">
+                        <div class="title-group">
+                            <span class="title-icon">⚙️</span>
+                            <h3>Export Settings</h3>
+                        </div>
+                    </div>
+                    <div class="export-form">
+                        <div class="input-field">
+                            <label for="filename" class="input-label">
+                                Filename <span class="label-hint">(optional)</span>
+                            </label>
+                            <input type="text" id="filename" class="input-control" placeholder="Auto-generated if empty">
+                        </div>
+                        <div class="input-field">
+                            <label for="filetype" class="input-label">Format</label>
+                            <select id="filetype" class="input-control select-control">
+                                <option value=".txt">📄 Text (.txt)</option>
+                                <option value=".bat">⚙️ Batch (.bat)</option>
+                                <option value=".html">🌐 HTML (.html)</option>
+                                <option value=".css">🎨 CSS (.css)</option>
+                                <option value=".js">⚡ JavaScript (.js)</option>
+                                <option value=".json">📦 JSON (.json)</option>
+                                <option value=".csv">📊 CSV (.csv)</option>
+                                <option value=".md">📝 Markdown (.md)</option>
+                                <option value=".xml">🗂️ XML (.xml)</option>
+                                <option value=".yml">⚙️ YAML (.yml)</option>
+                            </select>
+                        </div>
+                        <button id="downloadBtn" class="export-button">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 13L6 9M10 13L14 9M10 13V3M17 13V16C17 16.5523 16.5523 17 16 17H4C3.44772 17 3 16.5523 3 16V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>Download File</span>
+                        </button>
+                        <p id="status" class="status-text"></p>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="app-footer">
+            <div class="footer-inner">
+                <p class="footer-credit">
+                    Developed By <a href="https://khandaker-atik.vercel.app" target="_blank" rel="noopener" class="footer-link">Khandaker Atik</a>
+                </p>
+                <p class="footer-copyright">© <span id="year">2024</span> FileBana</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
